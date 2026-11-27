@@ -1,0 +1,18 @@
+
+# Large datasets and pretrained models
+datasets/
+pretrained/
+
+# Training checkpoints and experiment outputs
+ct-runs-*/
+ct-eval-*/
+*.pkl
+*.pt
+
+# Python-generated files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Temporary files
+.DS_Store
