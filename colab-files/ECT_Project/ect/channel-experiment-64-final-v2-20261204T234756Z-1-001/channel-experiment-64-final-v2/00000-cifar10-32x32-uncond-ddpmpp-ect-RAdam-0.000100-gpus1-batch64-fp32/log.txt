@@ -1,0 +1,72 @@
+Enable tf32: False
+Loading dataset...
+Constructing network...
+Setting up optimizer...
+P_mean: -1.1, P_std: 2.0, q: 2.0, k 8.0, b 1.0, c: 0.0
+Setting up DDP...
+/content/ect/training/ct_training_loop.py:172: FutureWarning: `broadcast_buffers` is deprecated. Use `forward_sync_buffers` instead. IMPORTANT: unlike `broadcast_buffers=False`, `forward_sync_buffers=False` still syncs buffers at init. If you rely on buffers NOT being synced at init (e.g. rank-local buffers), keep using `broadcast_buffers=False` until `init_sync_buffers` is available.
+  ddp = torch.nn.parallel.DistributedDataParallel(net, device_ids=[device], broadcast_buffers=False)
+
+ECMPrecond                Parameters  Buffers  Output shape       Datatype
+---                       ---         ---      ---                ---     
+model.map_noise           -           -        [64, 64]           float32 
+model.map_layer0          16640       -        [64, 256]          float32 
+model.map_layer1          65792       -        [64, 256]          float32 
+model.enc.32x32_conv      1792        -        [64, 64, 32, 32]   float32 
+model.enc.32x32_block0    263040      -        [64, 128, 32, 32]  float32 
+model.enc.32x32_block1    328576      -        [64, 128, 32, 32]  float32 
+model.enc.32x32_block2    328576      -        [64, 128, 32, 32]  float32 
+model.enc.32x32_block3    328576      -        [64, 128, 32, 32]  float32 
+model.enc.16x16_down      345088      8        [64, 128, 16, 16]  float32 
+model.enc.16x16_block0    394880      -        [64, 128, 16, 16]  float32 
+model.enc.16x16_block1    394880      -        [64, 128, 16, 16]  float32 
+model.enc.16x16_block2    394880      -        [64, 128, 16, 16]  float32 
+model.enc.16x16_block3    394880      -        [64, 128, 16, 16]  float32 
+model.enc.8x8_down        345088      8        [64, 128, 8, 8]    float32 
+model.enc.8x8_block0      328576      -        [64, 128, 8, 8]    float32 
+model.enc.8x8_block1      328576      -        [64, 128, 8, 8]    float32 
+model.enc.8x8_block2      328576      -        [64, 128, 8, 8]    float32 
+model.enc.8x8_block3      328576      -        [64, 128, 8, 8]    float32 
+model.dec.8x8_in0         394880      -        [64, 128, 8, 8]    float32 
+model.dec.8x8_in1         328576      -        [64, 128, 8, 8]    float32 
+model.dec.8x8_block0      509184      -        [64, 128, 8, 8]    float32 
+model.dec.8x8_block1      509184      -        [64, 128, 8, 8]    float32 
+model.dec.8x8_block2      509184      -        [64, 128, 8, 8]    float32 
+model.dec.8x8_block3      509184      -        [64, 128, 8, 8]    float32 
+model.dec.8x8_block4      509184      -        [64, 128, 8, 8]    float32 
+model.dec.16x16_up        345088      8        [64, 128, 16, 16]  float32 
+model.dec.16x16_block0    509184      -        [64, 128, 16, 16]  float32 
+model.dec.16x16_block1    509184      -        [64, 128, 16, 16]  float32 
+model.dec.16x16_block2    509184      -        [64, 128, 16, 16]  float32 
+model.dec.16x16_block3    509184      -        [64, 128, 16, 16]  float32 
+model.dec.16x16_block4    575488      -        [64, 128, 16, 16]  float32 
+model.dec.32x32_up        345088      8        [64, 128, 32, 32]  float32 
+model.dec.32x32_block0    509184      -        [64, 128, 32, 32]  float32 
+model.dec.32x32_block1    509184      -        [64, 128, 32, 32]  float32 
+model.dec.32x32_block2    509184      -        [64, 128, 32, 32]  float32 
+model.dec.32x32_block3    509184      -        [64, 128, 32, 32]  float32 
+model.dec.32x32_block4    427136      -        [64, 128, 32, 32]  float32 
+model.dec.32x32_aux_norm  256         -        [64, 128, 32, 32]  float32 
+model.dec.32x32_aux_conv  3459        -        [64, 3, 32, 32]    float32 
+<top-level>               -           -        [64, 3, 32, 32]    float32 
+---                       ---         ---      ---                ---     
+Total                     13956355    32       -                  -       
+
+Exporting sample images...
+Training for 250 kimg...
+
+Reduce dt every 500 ticks.
+Update scheduler at 0 ticks, 0.0 kimg, ratio 0.5
+tick 0     kimg 0.1       loss nan       time 11s          sec/tick 2.8     sec/kimg 44.29   maintenance 8.2    cpumem 2.06   gpumem 4.91   reserved 5.26  
+Exporting sample images...
+tick 1     kimg 50.1      loss 37.15987  time 8m 18s       sec/tick 486.5   sec/kimg 9.72    maintenance 0.7    cpumem 2.07   gpumem 4.45   reserved 4.85  
+tick 2     kimg 100.2     loss 25.08945  time 16m 29s      sec/tick 489.3   sec/kimg 9.78    maintenance 1.1    cpumem 2.18   gpumem 4.45   reserved 4.85  
+tick 3     kimg 150.2     loss 19.96494  time 24m 39s      sec/tick 489.6   sec/kimg 9.78    maintenance 1.1    cpumem 2.18   gpumem 4.45   reserved 4.85  
+tick 4     kimg 200.3     loss 19.32832  time 32m 49s      sec/tick 488.4   sec/kimg 9.76    maintenance 1.1    cpumem 2.19   gpumem 4.45   reserved 4.85  
+tick 5     kimg 250.0     loss 19.01225  time 40m 58s      sec/tick 487.1   sec/kimg 9.78    maintenance 1.6    cpumem 2.19   gpumem 4.45   reserved 4.85  
+Save the latest checkpoint at 000005 img...
+Exporting sample images...
+Exporting final sample images...
+Evaluating few-step generation...
+
+Exiting...
