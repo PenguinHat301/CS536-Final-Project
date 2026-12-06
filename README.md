@@ -1,3 +1,24 @@
+###########################################################
+# The following section is added on for our project, and will detail each team members information
+
+# Member 1: Dylan Biedermann
+# Github username: PenguinHat301
+# Member contributions: For this project, Dylan was responsible for setting up the colab environment, the code reproduction, the experiment labeled 'H2' in the paper, Presentation slides 
+# 2, 3, 4, 8, 9, 10, 12, and 13. In the paper, Dylan was responsible for the sections corresponding to the slides (so all sections regarding H2, Problem statement, etc...)
+
+# Member 2: Mert Ozdemir
+# Github username: dorukoz
+# Member contributions: For this project, Mert was responsible for the experiment labeled 'H1' in the paper, Presentation slides 1, 5, 6, 7, 11, and 14, as well as all of the corresponding 
+# paper segments to do with those slides (all sections regarding H1, Paper details and results, Methodology, etc...). It is important to note that although Mert has no direct Github pushes, that responsibility was 
+# on Dylan to do, and does not indicate that Mert did no work. For all of Mert's contributions, refer to this paragraph, and not the commit history.
+
+# For this project, due to limited computational resources, the number of images generated to calculate the FID score was reduced from 50,000 to 5000 per value. This is reflected in our code, where
+# FID scores are calculated with code labeled with FID5K. There were also some changes made to be able to resume training from checkpoints, as google colab frequently would disconnect users due to 
+# limited GPU resources
+
+############################################################
+
+# The rest of this README file is from the original paper
 # ECT: Consistency Models Made Easy
 
 Pytorch implementation for [Easy Consistency Tuning (ECT)](https://www.notion.so/gsunshine/Consistency-Models-Made-Easy-954205c0b4a24c009f78719f43b419cc).
